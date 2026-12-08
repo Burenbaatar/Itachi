@@ -1,0 +1,216 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    margin: 0;
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    
+}
+
+.background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 150px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: rgba(255, 0, 0, 0.08);
+    -webkit-text-stroke: 1.5px #ff3535;
+    text-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+}
+
+.content a
+ {
+    position: absolute;
+    bottom: 50px;
+    font-size: 25px;
+    color: #ff3535;
+    text-decoration: none;
+    padding: 15px 40px;
+    border: 1px solid #ff3535;
+    border-radius: 50px;
+    background: rgba(255, 0, 0, 0.08);
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.before 
+{
+    left: 50px;
+}
+
+.after 
+{
+    right: 50px;
+}
+
+.content a:hover 
+{
+    background: rgba(255, 0, 0, 0.3);
+    box-shadow: 0 0 25px #ff3535;
+    color: white;
+}
+.genjutsu 
+{
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    pointer-events: auto;
+    outline: none;
+    user-select: none;
+}
+.word 
+{
+    display: inline-block;
+    transition: all 0.5s ease;
+}
+
+.genjutsu:focus .word
+ {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(1.3);
+}
+
+.crow 
+{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 40px;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 3px red);
+}
+
+.crow::before 
+{
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: black;
+
+    clip-path: polygon(
+        0% 10%, 24% 26%, 43% 48%,
+        48% 29%, 59% 31%, 66% 22%,
+        67% 39%, 100% 0%, 87% 46%,
+        65% 65%, 58% 100%, 45% 74%,
+        19% 56%
+    );
+}
+
+.genjutsu:focus .crow {
+    animation: fly 2.5s ease-out both;
+    animation-duration: random(1.5s, 3.5s);
+    animation-delay: random(0s, 0.5s);
+}
+
+.genjutsu:focus .crow::before 
+{
+    animation: wings 0.25s infinite alternate;
+}
+.crow:nth-of-type(2) 
+{
+    --x: -500px;
+    --y: -300px;
+}
+
+.crow:nth-of-type(3) 
+{
+    --x: -300px;
+    --y: -450px;
+}
+
+.crow:nth-of-type(4) 
+{
+    --x: 200px;
+    --y: -500px;
+}
+
+.crow:nth-of-type(5)
+ {
+    --x: 500px;
+    --y: -250px;
+}
+
+.crow:nth-of-type(6)
+ {
+    --x: -400px;
+    --y: 200px;
+}
+
+.crow:nth-of-type(7) 
+{
+    --x: 400px;
+    --y: 250px;
+}
+@keyframes fly {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.3);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(var(--x), var(--y))
+            rotate(30deg)
+            scale(1.5);
+
+        transform:
+            translate(
+                random(-100vw, 100vw),
+                random(-100vh, 100vh)
+            )
+            rotate(random(-180deg, 180deg))
+            scale(random(0.5, 2));
+    }
+}
+
+@keyframes wings 
+{
+    from {
+        transform: scaleY(1);
+    }
+
+    to {
+        transform: scaleY(0.3);
+    }
+}
